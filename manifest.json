@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "🎯 Aviator AI Cloud Pro",
+    "version": "6.0",
+    "description": "Aviator AI Predictor with Premium UI",
+    "icons": {
+        "16": "icon-16.png",
+        "48": "icon-48.png",
+        "128": "icon-128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icon-16.png",
+            "48": "icon-48.png",
+            "128": "icon-128.png"
+        }
+    },
+    "permissions": ["activeTab", "scripting", "storage"],
+    "host_permissions": [
+        "<all_urls>",
+        "https://*.spribegaming.com/*",
+        "https://www.499bet01.com/*"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["icon-16.png", "icon-48.png", "icon-128.png"],
+            "matches": ["<all_urls>"]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>",
+                "https://*.spribe.io/*",
+                "https://*.spribegaming.com/*"
+            ],
+            "js": ["content.js"],
+            "css": ["style.css"],
+            "run_at": "document_idle",
+            "all_frames": true
+        }
+    ]
+}
